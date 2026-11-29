@@ -28,6 +28,7 @@ def load_file(source):
 ### Python
 
 1. Wildcard imports should never be used. 
+2. Use .py only when working with Python 3. if working with Python 2 use .py2, for Python 1 use .py1 and for Python 0.9 use .opy
 
 ### C++
 
