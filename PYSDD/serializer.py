@@ -7,6 +7,7 @@
 #   Aleksander Sapieha (sourceguy68@gmail.com)
 #
 
+import os
 from decimal import Decimal
 from PYSDD.errors import SDDFileError
 
@@ -123,9 +124,9 @@ def dump(data, filepath):
 
     source = dumps(data)
 
+    if not os.fsdecode(filepath).lower().endswith(".sdd"):
+        raise SDDFileError("Incorrect file extension. Use .sdd")
+
     with open(filepath, "w", encoding="utf-8", newline="\n") as file:
-        if not file.name.lower().endswith(".sdd"):
-            raise SDDFileError("Incorrect file extension. Use .sdd")
-        
         file.write(source)
         

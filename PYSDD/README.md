@@ -105,6 +105,10 @@ end
 
 PYSDD provides four main functions.
 
+File paths passed to `load` and `dump` must have a `.sdd` extension
+(case-insensitive). Invalid extensions raise `SDDFileError` before the file
+is opened.
+
 ### `PYSDD.load(filepath)`
 
 Reads and parses an SDD file.
