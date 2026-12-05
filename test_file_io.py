@@ -25,19 +25,25 @@ class FileIOTests(unittest.TestCase):
     def test_load_rejects_extension_before_opening_file(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "missing.txt"
-            with self.assertRaises(SDDFileError):
-                PYSDD.load(path)
+            for candidate in (str(path), path, os.fsencode(path)):
+                with self.subTest(path=candidate):
+                    with self.assertRaises(SDDFileError):
+                        PYSDD.load(candidate)
+
+            with self.assertRaises(FileNotFoundError):
+                PYSDD.load(Path(directory) / "missing.sdd")
 
     def test_valid_paths_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
             for name in ("data.sdd", "data.SDD"):
                 path = Path(directory) / name
-                with self.subTest(path=path):
-                    PYSDD.dump({"value": "hello"}, path)
-                    self.assertEqual(
-                        PYSDD.load(os.fsencode(path))["values"],
-                        {"value": "hello"}
-                    )
+                for candidate in (str(path), path, os.fsencode(path)):
+                    with self.subTest(path=candidate):
+                        PYSDD.dump({"value": "hello"}, candidate)
+                        self.assertEqual(
+                            PYSDD.load(candidate)["values"],
+                            {"value": "hello"}
+                        )
 
     def test_failed_serialization_does_not_truncate_valid_file(self):
         with tempfile.TemporaryDirectory() as directory:
