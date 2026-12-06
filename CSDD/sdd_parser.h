@@ -87,8 +87,6 @@ typedef struct {
     SDDError error;
 } Parser;
 
-static char* copy_string(const char* source);
-
 Value value_null(void);
 
 Value value_string(const char* string);

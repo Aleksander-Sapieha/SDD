@@ -13,17 +13,6 @@
 
 #include "sdd_parser.h"
 
-static int has_extension(
-    const char* filepath,
-    const char* extension
-);
-
-static void set_error(
-    SDDError* error,
-    SDDErrorType type,
-    const char* message
-);
-
 int sdd_loads(
     const char* source,
     SDDDocument* document,
