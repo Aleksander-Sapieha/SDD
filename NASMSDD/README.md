@@ -1,17 +1,16 @@
 # NASMSDD
 
-NASMSDD is an x86-64 NASM Linux command-line consumer for SDD. It uses the
-existing CSDD parser and serializer, so SDD documents keep the same syntax and
-behavior.
+NASMSDD is an x86-64 NASM Linux command-line consumer for SDD 1.0. Its
+parser and serializer are implemented in NASM using assembly macros; it does
+not depend on CSDD. The SDD document syntax remains unchanged.
 
 ## Build
 
 From the repository root, with NASM and GCC installed:
 
 ```sh
-nasm -f elf64 NASMSDD/sdd.asm -o /tmp/sdd_nasm.o
-gcc -std=c99 -I CSDD CSDD/sdd.c CSDD/sdd_lexer.c CSDD/sdd_parser.c \
-    /tmp/sdd_nasm.o -o /tmp/sdd-nasm
+nasm -f elf64 -I NASMSDD/ NASMSDD/sdd.asm -o /tmp/sdd_nasm.o
+gcc /tmp/sdd_nasm.o -o /tmp/sdd-nasm
 ```
 
 ## Use
