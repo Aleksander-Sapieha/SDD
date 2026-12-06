@@ -1,3 +1,7 @@
 # SDD - Source's Data Document
 
-### SDD is a new data format. Go into each sub-folder for more details
+SDD is a human-readable data format. See the implementation folder for details:
+
+- [CSDD](CSDD/) - C implementation
+- [CPPSDD](CPPSDD/) - C++17 interface
+- [PYSDD](PYSDD/) - Python implementation
