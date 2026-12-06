@@ -23,3 +23,5 @@ Pass an SDD file to parse and print it in canonical SDD form:
 
 The program exits with status `0` on success, `1` when the file cannot be
 loaded or parsed, and `2` when invoked without exactly one file argument.
+To limit stack usage, nesting is limited to 512 containers including the root
+object.
