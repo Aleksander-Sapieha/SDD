@@ -8,7 +8,9 @@ int main() {
     const std::string source =
         "SDD 1.0\n"
         "name is string \"Source\"\n"
+        "escaped is string \"quote: \\\" slash: \\\\ newline: \\n tab: \\t\"\n"
         "version is decimal 1.50\n"
+        "empty is null\n"
         "items is array\n"
         "    integer 1\n"
         "    contains\n"
@@ -18,6 +20,11 @@ int main() {
 
     const sdd::Object parsed = sdd::loads(source);
     assert(std::get<std::string>(parsed.at("name").storage) == "Source");
+    assert(
+        std::get<std::string>(parsed.at("escaped").storage) ==
+        "quote: \" slash: \\ newline: \n tab: \t"
+    );
+    assert(std::holds_alternative<std::nullptr_t>(parsed.at("empty").storage));
     assert(std::get<sdd::Decimal>(parsed.at("version").storage).value == "1.50");
 
     const sdd::Object round_trip = sdd::loads(sdd::dumps(parsed));
@@ -57,7 +64,21 @@ int main() {
     }
 
     try {
+        sdd::loads(std::string("\xef\xbb\xbfSDD 1.0\n"));
+        assert(false);
+    } catch (const sdd::Error& error) {
+        assert(error.code() == sdd::ErrorCode::syntax);
+    }
+
+    try {
         sdd::dumps({{"value", std::string("a\0b", 3)}});
+        assert(false);
+    } catch (const sdd::Error& error) {
+        assert(error.code() == sdd::ErrorCode::type);
+    }
+
+    try {
+        sdd::dumps({{"nested", sdd::Object{{std::string("key\0", 4), 1}}}});
         assert(false);
     } catch (const sdd::Error& error) {
         assert(error.code() == sdd::ErrorCode::type);
