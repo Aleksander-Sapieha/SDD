@@ -1,16 +1,14 @@
 # CPPSDD
 
-CPPSDD is the C++17 interface for SDD. It uses the parser and serializer in
-`CSDD`, so it reads and writes the same SDD 1.0 syntax.
+CPPSDD is a standalone C++17 implementation of the SDD 1.0 parser and
+serializer. It does not depend on CSDD.
 
 ## Build
 
-Compile the C sources as C, then link them with the C++ wrapper:
+Compile and link the C++ source directly:
 
 ```sh
-gcc -std=c99 -I CSDD -c CSDD/sdd.c CSDD/sdd_lexer.c CSDD/sdd_parser.c
-g++ -std=c++17 -I CPPSDD -c CPPSDD/sdd.cpp -o cpp_sdd.o
-g++ -std=c++17 -I CPPSDD app.cpp sdd.o sdd_lexer.o sdd_parser.o cpp_sdd.o -o app
+g++ -std=c++17 -I CPPSDD app.cpp CPPSDD/sdd.cpp -o app
 ```
 
 ## Usage
@@ -48,8 +46,7 @@ on failure; `Error::code()` provides the error category.
 From the repository root, build and run the focused integration test:
 
 ```sh
-gcc -std=c99 -I CSDD -c CSDD/sdd.c CSDD/sdd_lexer.c CSDD/sdd_parser.c
 g++ -std=c++17 -I CPPSDD CPPSDD/sdd.cpp CPPSDD/tests/test_cpp.cpp \
-    sdd.o sdd_lexer.o sdd_parser.o -o cpp_sdd_test
+    -o cpp_sdd_test
 ./cpp_sdd_test
 ```
