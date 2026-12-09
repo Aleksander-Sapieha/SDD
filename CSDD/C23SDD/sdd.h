@@ -7,6 +7,10 @@
 **  Aleksander Sapieha (sourceguy68@gmail.com)
 */
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 #ifndef _SDD_H
 #define _SDD_H
 
@@ -76,3 +80,8 @@ typedef struct {
 } StringBuilder;
 
 #endif // _SDD_H
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus
+

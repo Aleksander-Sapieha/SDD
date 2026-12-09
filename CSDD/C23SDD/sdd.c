@@ -16,7 +16,6 @@ extern "C" {
 #include <string.h>
 #include <ctype.h>
 #include <stdint.h>
-#include <stdarg.h>
 
 #include "sdd.h"
 
