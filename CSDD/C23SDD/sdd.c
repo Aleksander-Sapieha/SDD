@@ -1,5 +1,5 @@
 /*
-**  File: SDD/CSDD/sdd.c
+**  File: SDD/CSDD/C23SDD/sdd.c
 **
 **  Creator: Aleksander Sapieha (sourceguy68@gmail.com)
 **
@@ -7,12 +7,15 @@
 **  Aleksander Sapieha (sourceguy68@gmail.com)
 */
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 #include <stdint.h>
-#include <stdarg.h>
 
 #include "sdd.h"
 
@@ -38,7 +41,8 @@ static int has_extension(
     return 1;
 }
 
-static void set_error(
+
+[[ noreturn ]] static void set_error(
     SDDError* error,
     SDDErrorType type,
     const char* message
@@ -107,11 +111,6 @@ int sdd_load(
     return 1;
 }
 
-typedef struct {
-    char* data;
-    size_t length;
-    size_t capacity;
-} StringBuilder;
 
 static int sb_init(StringBuilder* sb) {
     sb->capacity = 128;
@@ -187,37 +186,6 @@ static int sb_indent(StringBuilder* sb, int indent) {
 
     return 1;
 }
-
-static void serializer_error(
-    SDDError* error,
-    SDDErrorType type,
-    const char* message
-) {
-    if (!error)
-        return;
-
-    error->type = type;
-
-    snprintf(
-        error->message,
-        sizeof(error->message),
-        "%s",
-        message
-    );
-}
-
-static int serialize_value(
-    StringBuilder* sb,
-    const Value* value,
-    int indent
-);
-
-static int serialize_assignment(
-    StringBuilder* sb,
-    const char* name,
-    const Value* value,
-    int indent
-);
 
 static int serialize_string(
     StringBuilder* sb,
@@ -607,3 +575,7 @@ int sdd_dump(
 
     return 1;
 }
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

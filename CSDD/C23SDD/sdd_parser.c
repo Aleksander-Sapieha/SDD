@@ -1,11 +1,15 @@
 /*
-**  File: SDD/CSDD/sdd_parser.c
+**  File: SDD/CSDD/C23SDD/sdd_parser.c
 **
 **  Creator: Aleksander Sapieha (sourceguy68@gmail.com)
 **
 **  Contributors:
 **  Aleksander Sapieha (sourceguy68@gmail.com)
 */
+
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -840,3 +844,7 @@ int parser_parse_file(
 
     return parser_parse(self, document);
 }
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

@@ -1,11 +1,15 @@
 /*
-**  File: SDD/CSDD/sdd_lexer.c
+**  File: SDD/CSDD/C23SDD/sdd_lexer.c
 **
 **  Creator: Aleksander Sapieha (sourceguy68@gmail.com)
 **
 **  Contributors:
 **  Aleksander Sapieha (sourceguy68@gmail.com)
 */
+
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -563,3 +567,7 @@ int lexer_tokenize(Lexer* self) {
 
     return 1;
 }
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

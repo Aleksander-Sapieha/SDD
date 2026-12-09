@@ -1,3 +1,8 @@
+
+#ifndef __cplusplus
+#error "This file requires C++"
+#endif
+
 #include "sdd.hpp"
 
 #include <charconv>
