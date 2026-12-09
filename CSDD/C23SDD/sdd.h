@@ -37,4 +37,42 @@ int sdd_dump(
     SDDError* error
 );
 
+static void serializer_error(
+    SDDError* error,
+    SDDErrorType type,
+    const char* message
+) {
+    if (!error)
+        return;
+
+    error->type = type;
+
+    snprintf(
+        error->message,
+        sizeof(error->message),
+        "%s",
+        message
+    );
+}
+
+static int serialize_value(
+    StringBuilder* sb,
+    const Value* value,
+    int indent
+);
+
+static int serialize_assignment(
+    StringBuilder* sb,
+    const char* name,
+    const Value* value,
+    int indent
+);
+
+
+typedef struct {
+    char* data;
+    size_t length;
+    size_t capacity;
+} StringBuilder;
+
 #endif // _SDD_H

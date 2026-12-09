@@ -7,6 +7,10 @@
 **  Aleksander Sapieha (sourceguy68@gmail.com)
 */
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 #ifndef _SDD_PARSER_H
 #define _SDD_PARSER_H
 
@@ -158,3 +162,7 @@ int parser_parse_file(
 );
 
 #endif // _SDD_PARSER_H
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

@@ -1,16 +1,16 @@
-# CSDD
+# C23SDD
 
-CSDD is the C implementation of the SDD 1.0 parser and serializer. Include
+C23SDD is the C23 implementation of the SDD 1.0 parser and serializer. Include
 `sdd.h` to use its API; it exposes the `Value`, `SDDDocument`, and `SDDError`
 types as well as file and string operations.
 
 ## Build
 
-Compile the three C source files with a C99 compiler:
+Compile the three C source files with a C23 compiler:
 
 ```sh
-gcc -std=c99 -I CSDD app.c \
-    CSDD/sdd.c CSDD/sdd_lexer.c CSDD/sdd_parser.c -o app
+gcc -std=c23 -I C23SDD app.c \
+    C23SDD/sdd.c C23SDD/sdd_lexer.c C23SDD/sdd_parser.c -o app
 ```
 
 ## Usage

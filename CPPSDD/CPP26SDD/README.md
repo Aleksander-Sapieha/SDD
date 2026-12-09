@@ -1,6 +1,6 @@
-# CPPSDD
+# CPP26SDD
 
-CPPSDD is a standalone C++17 implementation of the SDD 1.0 parser and
+CPP26SDD is a standalone C++26 implementation of the SDD 1.0 parser and
 serializer. It does not depend on CSDD.
 
 ## Build
@@ -8,7 +8,7 @@ serializer. It does not depend on CSDD.
 Compile and link the C++ source directly:
 
 ```sh
-g++ -std=c++17 -I CPPSDD app.cpp CPPSDD/sdd.cpp -o app
+g++ -std=c++26 -I CPP26SDD app.cpp CPP26SDD/sdd.cpp -o app
 ```
 
 ## Usage
@@ -30,9 +30,9 @@ int main() {
     const sdd::Object decoded = sdd::loads(source);
     sdd::dump(decoded, "output.sdd");
 
-    std::cout << std::get<std::string>(
+    std::println(std::get<std::string>(
         sdd::load("output.sdd").at("name").storage
-    );
+    ));
 }
 ```
 
@@ -46,7 +46,7 @@ on failure; `Error::code()` provides the error category.
 From the repository root, build and run the focused integration test:
 
 ```sh
-g++ -std=c++17 -I CPPSDD CPPSDD/sdd.cpp CPPSDD/tests/test_cpp.cpp \
+g++ -std=c++26 -I CPP26SDD CPP26SDD/sdd.cpp CPP26SDD/tests/test_cpp.cpp \
     -o cpp_sdd_test
 ./cpp_sdd_test
 ```

@@ -7,6 +7,10 @@
 **  Aleksander Sapieha (sourceguy68@gmail.com)
 */
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 #ifndef _SDD_LEXER_H
 #define _SDD_LEXER_H
 
@@ -95,4 +99,9 @@ int lexer_read_identifier(Lexer* self);
 
 int lexer_tokenize(Lexer* self);
 
-#endif // _SDD_LEXER
+#endif // _SDD_LEXER_H
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus
+

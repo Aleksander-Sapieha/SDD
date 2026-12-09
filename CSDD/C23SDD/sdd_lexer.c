@@ -7,6 +7,10 @@
 **  Aleksander Sapieha (sourceguy68@gmail.com)
 */
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -563,3 +567,7 @@ int lexer_tokenize(Lexer* self) {
 
     return 1;
 }
+
+#ifdef __cplusplus
+}
+#endif // __cplusplus

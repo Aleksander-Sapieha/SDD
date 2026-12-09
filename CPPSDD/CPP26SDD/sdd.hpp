@@ -1,3 +1,7 @@
+#ifndef __cplusplus
+#error "This file requires C++"
+#endif
+
 #pragma once
 
 #include <cstddef>
