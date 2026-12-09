@@ -1,5 +1,5 @@
 /*
-**  File: SDD/C23SDD/sdd.c
+**  File: SDD/CSDD/C23SDD/sdd.c
 **
 **  Creator: Aleksander Sapieha (sourceguy68@gmail.com)
 **

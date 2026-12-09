@@ -1,5 +1,5 @@
 /*
-**  File: SDD/CSDD/sdd_parser.h
+**  File: SDD/CSDD/C23SDD/sdd_parser.h
 **
 **  Creator: Aleksander Sapieha (sourceguy68@gmail.com)
 **

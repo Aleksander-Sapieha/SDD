@@ -1,5 +1,5 @@
 /*
-**  File: SDD/CSDD/sdd_lexer.h
+**  File: SDD/CSDD/C23SDD/sdd_lexer.h
 **
 **  Creator: Aleksander Sapieha (sourceguy68@gmail.com)
 **
